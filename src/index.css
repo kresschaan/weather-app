@@ -7,21 +7,14 @@
   background-image: linear-gradient(28deg, #e0cae0 0%, #a1e2ea 100%);
 }
 
-.hamburger {
-  cursor: pointer;
-  width: 24px;
-  height: 24px;
-  transition: all 0.25s;
-  position: relative;
-}
-
 .hamburger-top,
 .hamburger-middle,
 .hamburger-bottom {
   position: absolute;
+  top: 8px;
+  left: 2px;
   width: 36px;
-  height: 3px;
-  padding-bottom: 4px;
+  height: 4px;
   background: #fff;
   transform: rotate(0);
   transition: all 0.5s;
@@ -35,17 +28,8 @@
   transform: translateY(20px);
 }
 
-.hamburger-dashboard {
-  background: #000000;
-}
-
-.open {
-  margin-top: 25px;
-  transform: rotate(90deg);
-}
-
 .open .hamburger-top {
-  transform: rotate(45deg) translateY(6px) translateX(6px);
+  transform: translateY(10px) rotate(45deg);
 }
 
 .open .hamburger-middle {
@@ -53,5 +37,13 @@
 }
 
 .open .hamburger-bottom {
-  transform: rotate(-45deg) translateY(6px) translateX(-6px);
+  transform: translateY(10px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hamburger-top,
+  .hamburger-middle,
+  .hamburger-bottom {
+    transition: none;
+  }
 }
